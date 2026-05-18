@@ -1,0 +1,81 @@
+# --- transcription artefacts (large, regeneratable) ---
+*.mp4
+*.wav
+*.mp3
+*.m4a
+models/
+transcript.srt
+transcript.vtt
+# transcript.txt is checked in — it's the source of truth for specs
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.python-version
+
+# --- uv ---
+uv.lock.lock
+.uv-cache/
+
+# --- Rust ---
+target/
+Cargo.lock.bak
+**/*.rs.bk
+
+# --- Node ---
+node_modules/
+.npm/
+.pnpm-store/
+*.tsbuildinfo
+.next/
+.turbo/
+
+# --- Terraform / IaC ---
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+.terragrunt-cache/
+
+# --- Docker ---
+.docker/
+
+# --- IDE / OS ---
+.idea/
+.vscode/*
+!.vscode/settings.json.example
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- secrets / local config ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+!**/test/**/*.pem
+
+# --- logs / coverage ---
+*.log
+coverage/
