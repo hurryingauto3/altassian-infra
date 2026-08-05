@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Spec 001 implementation — Open Service Broker (broker/).** FastAPI app
+  implementing the OSB v2.16 API surface for a single `load-balancing` offering,
+  a worker that consumes provisioning tasks from a Redis list and writes
+  `lb_desired_state` rows for the control plane (spec 002) to poll, an `sqlite3`
+  data layer standing in for DynamoDB, a `catalog.yaml` static catalog, a
+  Dockerfile (single image, `ROLE=api|worker`), `compose.yaml` at the repo
+  root bringing up `redis` + `broker-api` + `broker-worker`, an end-to-end
+  `scripts/provision.sh` demo, and 29 pytest tests covering every acceptance
+  criterion in spec 001 §Testing.
+- `.tool-versions` at the repo root pinning `python 3.12` (first impl PR).
 - Initial repository scaffolding: `LICENSE` (Apache-2.0), `README.md`, `CLAUDE.md`,
   `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `.editorconfig`, `.gitignore`.
 - `.github/` issue + PR templates.

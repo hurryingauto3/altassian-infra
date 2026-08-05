@@ -12,7 +12,7 @@ The speaker built five distinct systems over ~8 years at Atlassian. This repo de
 
 | Spec | Component                          | Spec status | Impl status |
 | ---- | ---------------------------------- | ----------- | ----------- |
-| 001  | Open Service Broker                | Draft       | Not started |
+| 001  | Open Service Broker                | Implemented | Done        |
 | 002  | Envoy control plane (Sovereign)    | Draft       | Not started |
 | 003  | Envoy proxy fleet                  | Draft       | Not started |
 | 004  | AMI build pipeline                 | Draft       | Not started |

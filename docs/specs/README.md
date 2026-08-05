@@ -4,7 +4,7 @@ This directory contains the numbered specs for the local recreation. Every concr
 
 | Spec | Component | Spec status | Impl status |
 | ---- | --------- | ----------- | ----------- |
-| [001](001-open-service-broker.md) | Open Service Broker | Draft | Not started |
+| [001](001-open-service-broker.md) | Open Service Broker | Implemented | Done |
 | [002](002-envoy-control-plane.md) | Envoy control plane (Sovereign) | Draft | Not started |
 | [003](003-envoy-proxy-fleet.md) | Envoy proxy fleet | Draft | Not started |
 | [004](004-ami-build-pipeline.md) | AMI build pipeline | Draft | Not started |

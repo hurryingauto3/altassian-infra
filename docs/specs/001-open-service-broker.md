@@ -1,6 +1,6 @@
 # 001 — Open Service Broker
 
-- Status: Draft
+- Status: Implemented (see `broker/`)
 - Owner: (TBD)
 - Transcript ref: [transcript L49-L127]
 - Depends on: none (consumed by 002, 011, 012)
@@ -285,13 +285,22 @@ Order: (1) models + db + catalog, (2) version/auth deps, (3) provision/last_oper
 
 ## Open Questions
 
-- Exact OSB version to advertise — this spec picks **2.16**; confirm with maintainers.
-- Whether bindings return real synthetic credentials or are a no-op for the LB offering
-  (transcript does not describe bindings).
-- Exact field names of the developer-facing `parameters` JSON (synthesis) — coordinate
-  with spec 002's template context schema.
-- Should multiple plans exist (e.g. `standard` vs `tls`)? Transcript says catalog lists
-  "services and plans" [transcript L87-L88] but does not enumerate them.
+Resolved by the initial implementation (see `broker/README.md` §Decisions):
+
+- ~~OSB version~~ → **2.16** advertised; the version-header dependency accepts any
+  `2.x` minor.
+- ~~Bindings~~ → synchronous PUT returns `201` with a stub `credentials` object
+  `{ "uri": "http://<first-domain>/", "instance_id": "<id>" }`; DELETE returns `200`.
+- ~~Parameter field names~~ → `domains`, `upstream.{host,port}`,
+  `routes[].{match_prefix,cluster}` (validated by `LbParameters` with `extra=forbid`).
+  The worker's `lb_desired_state` projects these into `{domains, clusters[], routes[]}`.
+  Spec 002 will coordinate on the consumed shape.
+- ~~Multiple plans~~ → one plan (`standard`) ships; `catalog.yaml` is structured so a
+  `tls` plan can be appended without code changes.
+
+Still open:
+
+- xDS `version_info` derivation from `lb_desired_state.revision` — coordinate with spec 002.
 
 ## References
 

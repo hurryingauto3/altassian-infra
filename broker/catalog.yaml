@@ -1,0 +1,83 @@
+# Static OSB v2.16 catalog served verbatim from GET /v2/catalog.
+# One service offering (load-balancing) with one plan (standard).
+# A second plan (e.g. tls) can be appended here without code changes.
+services:
+  - name: load-balancing
+    id: lb-service
+    description: >-
+      Self-service Envoy-fronted load balancer for an upstream service.
+      Provisioning writes desired state into the broker DB; the Sovereign
+      control plane (spec 002) materialises it into xDS for the proxy fleet.
+    bindable: true
+    plan_updateable: true
+    tags:
+      - edge
+      - load-balancing
+      - envoy
+    metadata:
+      displayName: Load Balancing
+      longDescription: >-
+        OSB-managed Envoy load-balancing service for internal Atlassian-style
+        applications. Local recreation only — no real cloud side effects.
+    plans:
+      - name: standard
+        id: standard
+        description: Single Envoy cluster with HTTP routing and one upstream.
+        free: true
+        bindable: true
+        metadata:
+          displayName: Standard
+          bullets:
+            - HTTP routing
+            - Single upstream cluster
+            - Desired state polled by the control plane
+        schemas:
+          service_instance:
+            create:
+              parameters:
+                $schema: http://json-schema.org/draft-04/schema#
+                type: object
+                required: [domains, upstream, routes]
+                properties:
+                  domains:
+                    type: array
+                    minItems: 1
+                    items: { type: string }
+                  upstream:
+                    type: object
+                    required: [host, port]
+                    properties:
+                      host: { type: string }
+                      port: { type: integer, minimum: 1, maximum: 65535 }
+                  routes:
+                    type: array
+                    minItems: 1
+                    items:
+                      type: object
+                      required: [match_prefix, cluster]
+                      properties:
+                        match_prefix: { type: string }
+                        cluster: { type: string }
+            update:
+              parameters:
+                $schema: http://json-schema.org/draft-04/schema#
+                type: object
+                properties:
+                  domains: { type: array, items: { type: string } }
+                  upstream:
+                    type: object
+                    properties:
+                      host: { type: string }
+                      port: { type: integer, minimum: 1, maximum: 65535 }
+                  routes:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        match_prefix: { type: string }
+                        cluster: { type: string }
+          service_binding:
+            create:
+              parameters:
+                $schema: http://json-schema.org/draft-04/schema#
+                type: object
